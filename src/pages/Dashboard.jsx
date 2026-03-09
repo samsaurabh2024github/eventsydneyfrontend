@@ -147,7 +147,8 @@ function Dashboard() {
 
   useEffect(() => {
     axios
-      .get("http://localhost:5009/api/events")
+    //   .get("http://localhost:5009/api/events")
+      .get("https://eventsydneybackend2.onrender.com/api/events")
       .then((res) => setEvents(res.data))
       .catch((err) => console.log(err));
   }, []);
@@ -160,8 +161,10 @@ function Dashboard() {
   const handleImport = async (id) => {
     setImporting(id);
     try {
-      await axios.post(`http://localhost:5009/api/import/${id}`);
-      const res = await axios.get("http://localhost:5009/api/events");
+    //   await axios.post(`http://localhost:5009/api/import/${id}`);
+      await axios.post(`https://eventsydneybackend2.onrender.com/api/import/${id}`);
+    //   const res = await axios.get("http://localhost:5009/api/events");
+      const res = await axios.get("https://eventsydneybackend2.onrender.com/api/events");
       setEvents(res.data);
       showToast("Event imported successfully");
     } catch {

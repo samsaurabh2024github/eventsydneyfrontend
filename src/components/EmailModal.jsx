@@ -89,7 +89,8 @@ function EmailModal({ event, onClose }) {
     if (!email) return alert("Enter email");
     setLoading(true);
     try {
-      await axios.post("http://localhost:5009/api/tickets", {
+    //   await axios.post("http://localhost:5009/api/tickets", {
+         await axios.post("https://eventsydneybackend2.onrender.com/api/tickets", {
         email,
         eventId: event._id,
         consent,

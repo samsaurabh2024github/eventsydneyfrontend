@@ -55,7 +55,8 @@ function Home() {
 
   useEffect(() => {
     axios
-      .get("http://localhost:5009/api/events")
+    //   .get("http://localhost:5009/api/events")
+      .get("https://eventsydneybackend2.onrender.com/api/events")
       .then((res) => setEvents(res.data))
       .catch((err) => console.log(err))
       .finally(() => setLoading(false));
